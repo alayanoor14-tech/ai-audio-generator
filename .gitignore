@@ -1,0 +1,15 @@
+# Exclude large ffmpeg binaries
+ffmpeg/
+
+# Exclude sensitive config with API keys
+config.php
+
+# Exclude uploaded/generated audio files
+uploads/
+
+# Exclude logs
+system/error_log_file.log
+system/usage_log_*.json
+
+# Exclude git
+.git/

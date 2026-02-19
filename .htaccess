@@ -1,0 +1,62 @@
+Options +FollowSymlinks
+RewriteEngine On
+php_value max_execution_time 7200
+
+# Force HTTPS and WWW
+#RewriteCond %{HTTPS} off [OR]
+#RewriteCond %{HTTP_HOST} !^www\.oreal\.ng [NC]
+#RewriteRule ^(.*)$ https://www.oreal.ng/$1 [R=301,L]
+
+# Rewrite rules for PHP files to be accessed without `.php` extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Sitemap URL
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteRule ^sitemap_index\.xml$ sitemap.php [L]
+
+# Tag URL rewriting
+RewriteRule ^tag/(.*)$ tags.php?id=$1 [L]
+
+# Redirect 404 if `.php` in original request
+RewriteCond %{THE_REQUEST} "^[^ ]* .*?\.php[? ].*$"
+RewriteRule .* - [L,R=404]
+
+# Custom redirect for specific paths
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteRule ^i/(.*)$ register.php?id=$1 [L]
+
+# Rewrite rules for post URL structure
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+RewriteRule ^(.+)$ post.php?slug=$1 [L]
+
+php_value date.timezone "Africa/Lagos"
+
+SetEnv MAIL_HOST "oreal.ng"
+SetEnv MAIL_USERNAME "info@oreal.ng"
+SetEnv MAIL_PASSWORD "Jidmic1994$@!"
+SetEnv MAIL_FROM "info@oreal.ng"
+
+SetEnv DB_USER "inairvtk_oreal"
+SetEnv DB_PASS "1rg976c!?69p"
+SetEnv DB_NAME "inairvtk_oreal"
+
+SetEnv VTU_USERNAME "Jidmik"
+SetEnv PLISIO_API_KEY "tydhkYcgsmcEfVIprbemyCEDDDy28lod_m4okunhVTPEmkMoNVcv9PfQ37WzeGQl"
+SetEnv VTU_KEY "sagj297j1vo3r2rfw58rxazjnef0k5dnu17s132gklbwx10703qa6"
+SetEnv CRYPTO_URL "https://oreal.ng/system/cryptopay"
+SetEnv SAFE_HAVEN_KEY "https://api.safehavenmfb.com"
+SetEnv KUDA_API_KEY "OelLCqxFa8cokjtvPwyG"
+SetEnv KUDA_EMAIL "neocytech@gmail.com"
+SetEnv ONESIGNAL_API_KEY "YzU4OTNiODctY2RhYi00NmE3LTkxYzMtNWE3YWIzNmIxYjAz"
+SetEnv ONESIGNAL_APP_ID "1ac121fe-8467-420b-ad4a-867170696f2f"
+SetEnv OAUTH_CLIENT_ID "be6e640b4be6833c8bad03e6a0d364be"
+SetEnv OAUTH_CLIENT_ASSERTION "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL29yZWFsLm5nLyIsInN1YiI6ImJlNmU2NDBiNGJlNjgzM2M4YmFkMDNlNmEwZDM2NGJlIiwiYXVkIjoiaHR0cHM6Ly9hcGkuc2FmZWhhdmVubWZiLmNvbSIsImlhdCI6MTcwODkyMDUyOCwiZXhwIjoxODAzNjE0NzU4fQ.LWFUFKbzH_nR-h9YVUOXroYbup-yxXgpmjnwU-XOD7B7AXTLnULQkdNqAywSRNQKWsgcGPTJqvgIvUKGhn0WO7jQHMvQp5ZKeN5xIdXMGckNjjaAk-G4G4dcUJWYA5dQInpcFHLYsFvgP_4DBh1hws4uNvjladaw7MyG5V21z1k"
+SetEnv SAFE_LINK "https://api.safehavenmfb.com"
